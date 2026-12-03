@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>jmd — JVM memory hotspots</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="ambient"></div>
+    <header class="topbar">
+      <div class="brand">
+        <span class="logo">jmd</span>
+        <span class="tagline">JVM memory agent</span>
+      </div>
+      <div class="status">
+        <span id="live-dot" class="dot idle" title="Connection"></span>
+        <span id="live-label">Connecting…</span>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="hero card">
+        <div class="hero-grid">
+          <div>
+            <p class="eyebrow">Live heap profile</p>
+            <h1 id="headline">Waiting for first sample…</h1>
+            <p class="sub" id="subline">—</p>
+          </div>
+          <div class="stat-grid">
+            <div class="stat">
+              <span class="stat-label">PID</span>
+              <span class="stat-value" id="meta-pid">—</span>
+            </div>
+            <div class="stat">
+              <span class="stat-label">Sample</span>
+              <span class="stat-value" id="meta-tick">—</span>
+            </div>
+            <div class="stat">
+              <span class="stat-label">Tracked classes</span>
+              <span class="stat-value" id="meta-top">—</span>
+            </div>
+          </div>
+        </div>
+        <p id="error-banner" class="error hidden"></p>
+      </section>
+
+      <section class="panel card">
+        <div class="panel-head">
+          <h2>Hotspots by heap bytes</h2>
+          <span class="hint">Wider bar = larger share of tracked heap</span>
+        </div>
+        <div id="hotspot-chart" class="bar-chart"></div>
+      </section>
+
+      <section class="panel card">
+        <div class="panel-head">
+          <h2>Fastest growers</h2>
+          <span class="hint">Since previous sample</span>
+        </div>
+        <div class="table-wrap">
+          <table id="growers-table">
+            <thead>
+              <tr>
+                <th>Class</th>
+                <th class="num">Δ bytes</th>
+                <th class="num">Δ instances</th>
+                <th class="num">Now</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+          <p id="growers-empty" class="empty">First sample — growth appears on the next tick.</p>
+        </div>
+      </section>
+
+      <aside class="side card">
+        <div class="panel-head">
+          <h2>Local JVMs</h2>
+          <button type="button" id="refresh-jvms" class="ghost">Refresh</button>
+        </div>
+        <ul id="jvm-list" class="jvm-list"></ul>
+        <p class="footnote">
+          Dashboard attaches to the PID you passed to <code>jmd serve</code>. Restart serve to
+          switch targets.
+        </p>
+      </aside>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,28 @@
+[package]
+name = "jmd"
+version = "0.1.0"
+edition = "2021"
+description = "JVM memory profiler agent: attach via jcmd, report hotspots, analyze heap dumps"
+license = "MIT"
+
+[[bin]]
+name = "jmd"
+path = "src/main.rs"
+
+[dependencies]
+anyhow = "1"
+chrono = { version = "0.4", default-features = false, features = ["clock", "std", "serde"] }
+clap = { version = "4", features = ["derive"] }
+comfy-table = "7"
+jvm-hprof = "0.1"
+memmap2 = "0.9"
+regex = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+axum = "0.7"
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "sync", "time"] }
+tower-http = { version = "0.5", features = ["cors", "trace"] }
+rust-embed = "8"
+mime_guess = "2"
+tokio-stream = { version = "0.1", features = ["sync"] }
+async-stream = "0.3"
